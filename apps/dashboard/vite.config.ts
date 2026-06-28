@@ -12,8 +12,8 @@ export default defineConfig(({ mode }) => {
 
   const isSelfHosted = env.VITE_SELF_HOSTED === 'true';
   const eeAuthProvider = env.VITE_EE_AUTH_PROVIDER || 'clerk';
-  const isEnterprise = env.VITE_NOVU_ENTERPRISE === 'true';
-  const isCommunitySelHosted = isSelfHosted && !isEnterprise;
+  // const isEnterprise = env.VITE_NOVU_ENTERPRISE === 'true';
+  const isCommunitySelHosted = isSelfHosted; // && !isEnterprise;
 
   // Plugin to redirect direct region-context imports to self-hosted version
   // This ensures we use the simpler self-hosted version instead of bundling Clerk-dependent cloud code

@@ -22,7 +22,7 @@ COPY pnpm-lock.yaml .
 RUN --mount=type=cache,id=pnpm-store-dashboard,target=/root/.pnpm-store\
   pnpm install --frozen-lockfile --unsafe-perm
 
-ARG VITE_EE_AUTH_PROVIDER="better-auth"
+ARG VITE_EE_AUTH_PROVIDER
 ARG VITE_SELF_HOSTED=true
 ARG VITE_NOVU_ENTERPRISE=true
 
