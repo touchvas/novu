@@ -72,4 +72,4 @@ COPY --chown=1000:1000 ./meta .
 COPY --chown=1000:1000 --from=assets /usr/src/app .
 
 WORKDIR /usr/src/app/apps/ws
-ENTRYPOINT [ "sh", "-c", "node dist/dotenvcreate.mjs -s=$SECRET_NAME -r=$NOVU_REGION -e=$NOVU_ENTERPRISE -v=$NODE_ENV -h=$IS_SELF_HOSTED && pm2-runtime start dist/main.js -i max" ]
+ENTRYPOINT [ "sh", "-c", "node dist/dotenvcreate.mjs -s=$SECRET_NAME -r=$NOVU_REGION -e=true -v=$NODE_ENV -h=true && pm2-runtime start dist/main.js -i max" ]

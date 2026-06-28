@@ -88,7 +88,7 @@ export function SettingsPage() {
   const hasBillingPermission = has({ permission: PermissionsEnum.BILLING_WRITE });
 
   const clerkAppearance = getClerkComponentAppearance(isRbacEnabled);
-  const UserProfile = EE_AUTH_PROVIDER === 'clerk' ? ClerkUserProfile : BetterAuthUserProfile;
+  const UserProfile =  BetterAuthUserProfile;
 
   function checkRbacEnabled(subscription: GetSubscriptionDto | undefined, featureFlag: boolean) {
     const apiServiceLevel = subscription?.apiServiceLevel || ApiServiceLevelEnum.FREE;
@@ -210,13 +210,7 @@ export function SettingsPage() {
                       variant="tip"
                     />
                   )}
-                  {EE_AUTH_PROVIDER === 'clerk' ? (
-                    <OrganizationProfile appearance={clerkAppearance}>
-                      <OrganizationProfile.Page label="general" />
-                    </OrganizationProfile>
-                  ) : (
-                    <TeamMembers appearance={clerkAppearance} />
-                  )}
+                  <TeamMembers appearance={clerkAppearance} />
                 </div>
               </Card>
             </motion.div>

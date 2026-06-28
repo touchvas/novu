@@ -40,7 +40,7 @@ export function MobileMessage() {
         <div className="space-y-2">
           <p className="text-sm font-medium text-gray-950">👋 Hey, You're Almost There!</p>
           <p className="text-sm font-medium text-gray-950">
-            We see you signed up from your mobile—nice move! But to complete the Novu setup, you'll need to switch over
+            We see you signed up from your mobile—nice move! But to complete the Touchvas Notification Engine setup, you'll need to switch over
             to your laptop and fire up your favorite IDE.
           </p>
           <p className="text-sm text-gray-500">

@@ -100,6 +100,7 @@ export enum SmsProviderIdEnum {
   Maqsam = 'maqsam',
   Termii = 'termii',
   AfricasTalking = 'africas-talking',
+  Touchvas = 'touchvas',
   Novu = 'novu-sms',
   Sendchamp = 'sendchamp',
   GenericSms = 'generic-sms',

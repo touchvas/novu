@@ -6,9 +6,6 @@ import { AuthSideBanner } from '../components/auth/auth-side-banner';
 import { PageMeta } from '../components/page-meta';
 
 export const SSOSignInPage = () => {
-  if (EE_AUTH_PROVIDER === 'clerk') {
-    return <Navigate to={ROUTES.SIGN_IN} replace />;
-  }
 
   return (
     <div className="flex min-h-screen w-full flex-col md:max-w-[1100px] md:flex-row md:gap-36">

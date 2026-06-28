@@ -1,77 +1,30 @@
-FROM node:22.22-alpine3.23 AS dev_base
-RUN apk add --no-cache g++ make py3-pip
-ENV NX_DAEMON=false
+FROM node:22.22-alpine3.23
 
-# Install global dependencies
-RUN npm --no-update-notifier --no-fund --global install pm2 pnpm@10.33.0&& \
-    pnpm --version
-
-# Set non-root user
-USER 1000
+RUN apk add --no-cache g++ make py3-pip bash
 WORKDIR /usr/src/app
 
-FROM dev_base AS dev
-ARG PACKAGE_PATH
+# Install package engines globally
+RUN npm --no-update-notifier --no-fund --global install pnpm@10.33.0 pm2
 
-COPY --chown=1000:1000 ./meta .
-COPY --chown=1000:1000 ./deps .
-COPY --chown=1000:1000 ./pkg .
+# Copy monorepo configuration manifests
+COPY package.json pnpm-workspace.yaml pnpm-lock.yaml nx.json tsconfig.json ./
+COPY apps/api/package.json ./apps/api/
+COPY libs ./libs
+COPY packages ./packages
 
-RUN --mount=type=secret,id=BULL_MQ_PRO_NPM_TOKEN,uid=1000 export BULL_MQ_PRO_NPM_TOKEN=$(cat /run/secrets/BULL_MQ_PRO_NPM_TOKEN) && \
-    if [ -n "${BULL_MQ_PRO_NPM_TOKEN}" ] ; then echo 'Building with Enterprise Edition of Novu'; rm -f .npmrc ; cp .npmrc-cloud .npmrc ; fi
+# Install workspace dependency trees with hoisting enabled
+RUN pnpm install --frozen-lockfile --unsafe-perm --shamefully-hoist
 
-RUN --mount=type=cache,id=pnpm-store-api,target=/root/.pnpm-store\
-    --mount=type=secret,id=BULL_MQ_PRO_NPM_TOKEN,uid=1000 export BULL_MQ_PRO_NPM_TOKEN=$(cat /run/secrets/BULL_MQ_PRO_NPM_TOKEN) && \
- pnpm install --filter "novuhq" --filter "{${PACKAGE_PATH}}..."\
- --frozen-lockfile\
- --unsafe-perm
+# Copy source domain
+COPY apps/api ./apps/api
 
-RUN --mount=type=secret,id=BULL_MQ_PRO_NPM_TOKEN,uid=1000 export BULL_MQ_PRO_NPM_TOKEN=$(cat /run/secrets/BULL_MQ_PRO_NPM_TOKEN) && NODE_ENV=production NX_DAEMON=false pnpm build:api
+# Compile dependency graphs and app source bundles smoothly
+RUN pnpm --filter @novu/shared build --ignore-scripts && \
+    pnpm --filter @novu/dal build --ignore-scripts && \
+    pnpm --filter @novu/application-generic build --ignore-scripts && \
+    pnpm --filter @novu/api-service build --ignore-scripts
 
-WORKDIR /usr/src/app/apps/api
+EXPOSE 3000
 
-RUN cp src/dotenvcreate.mjs dist/dotenvcreate.mjs
-RUN cp src/.example.env dist/.env
-RUN cp src/.env.development dist/.env.development
-RUN cp src/.env.production dist/.env.production
-
-WORKDIR /usr/src/app
-
-# ------- ASSETS BUILD ----------
-FROM dev AS assets
-
-WORKDIR /usr/src/app
-
-# Remove source files but KEEP node_modules (already compiled)
-RUN pnpm recursive exec -- rm -rf ./src
-
-# ------- PRODUCTION BUILD ----------
-FROM node:22.22-alpine3.23 AS prod
-
-ARG PACKAGE_PATH
-
-ENV CI=true
-ENV NX_DAEMON=false
-
-RUN apk upgrade --no-cache && \
-    # Manually upgrade packages from edge/main to patch CVEs
-    # until fixes are backported to the alpine3.23 stable repo
-    apk add --no-cache --repository=https://dl-cdn.alpinelinux.org/alpine/edge/main --upgrade libcrypto3 libssl3 musl musl-utils && \
-    npm --no-update-notifier --no-fund --global install pm2 pnpm@10.33.0 && \
-    rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx \
-           /usr/local/lib/node_modules/pnpm /usr/local/bin/pnpm /usr/local/bin/pnpx
-
-# Set non-root user
-USER 1000
-WORKDIR /usr/src/app
-
-COPY --chown=1000:1000 ./meta .
-
-# Copy build artifacts AND pre-compiled node_modules from assets
-COPY --chown=1000:1000 --from=assets /usr/src/app .
-
-
-ENV NEW_RELIC_NO_CONFIG_FILE=true
-
-WORKDIR /usr/src/app/apps/api
-ENTRYPOINT [ "sh", "-c", "node dist/dotenvcreate.mjs -s=$SECRET_NAME -r=$NOVU_REGION -e=$NOVU_ENTERPRISE -v=$NODE_ENV -h=$IS_SELF_HOSTED && pm2-runtime start dist/main.js -i max" ]
+# Execute the application directly via PM2
+CMD ["pm2-runtime", "start", "apps/api/dist/main.js", "--name", "novu-api"]

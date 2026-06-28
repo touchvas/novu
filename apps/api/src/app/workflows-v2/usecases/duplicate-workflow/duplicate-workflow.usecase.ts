@@ -133,10 +133,10 @@ export class DuplicateWorkflowUseCase {
     targetResourceId: string;
     command: DuplicateWorkflowCommand;
   }) {
-    const isEnterprise = process.env.NOVU_ENTERPRISE === 'true' || process.env.CI_EE_TEST === 'true';
+
     const isSelfHosted = process.env.IS_SELF_HOSTED === 'true';
 
-    if (!isEnterprise || isSelfHosted) {
+    if (isSelfHosted) {
       return;
     }
 

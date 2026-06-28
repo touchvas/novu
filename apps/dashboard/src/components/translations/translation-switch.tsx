@@ -1,7 +1,6 @@
 import { ApiServiceLevelEnum, FeatureNameEnum, getFeatureForTierAsBoolean, PermissionsEnum } from '@novu/shared';
 import { Switch } from '@/components/primitives/switch';
 import { UpgradeCTATooltip } from '@/components/upgrade-cta-tooltip';
-import { IS_ENTERPRISE, IS_SELF_HOSTED } from '@/config';
 import { useFetchSubscription } from '@/hooks/use-fetch-subscription';
 import { PermissionSwitch } from '../primitives/permission-switch';
 
@@ -15,12 +14,7 @@ type TranslationSwitchProps = {
 export function TranslationSwitch({ id, value, onChange, isReadOnly }: TranslationSwitchProps) {
   const { subscription, isLoading } = useFetchSubscription();
 
-  const canUseTranslationFeature =
-    getFeatureForTierAsBoolean(
-      FeatureNameEnum.AUTO_TRANSLATIONS,
-      subscription?.apiServiceLevel || ApiServiceLevelEnum.FREE
-    ) &&
-    (!IS_SELF_HOSTED || IS_ENTERPRISE);
+  const canUseTranslationFeature = true;
 
   const isFeatureUnavailable = !canUseTranslationFeature || isLoading;
   const disabled = isFeatureUnavailable || isReadOnly;

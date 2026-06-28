@@ -1,6 +1,7 @@
 import { IntegrationEntity } from '@novu/dal';
 import {
   AfricasTalkingSmsHandler,
+  TouchvasSmsHandler,
   AfroSmsHandler,
   AzureSmsHandler,
   BandwidthHandler,
@@ -60,6 +61,7 @@ export class SmsFactory implements ISmsFactory {
     new MaqsamHandler(),
     new SmsCentralHandler(),
     new AfricasTalkingSmsHandler(),
+    new TouchvasSmsHandler(),
     new SendchampSmsHandler(),
     new ClicksendSmsHandler(),
     new SimpletextingSmsHandler(),

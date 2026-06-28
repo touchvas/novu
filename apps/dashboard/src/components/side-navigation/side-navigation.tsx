@@ -24,7 +24,6 @@ import { useEnvironment } from '@/context/environment/hooks';
 import { useFeatureFlag } from '@/hooks/use-feature-flag';
 import { Protect } from '@/utils/protect';
 import { buildRoute, ROUTES } from '@/utils/routes';
-import { IS_ENTERPRISE, IS_SELF_HOSTED } from '../../config';
 import { useFetchSubscription } from '../../hooks/use-fetch-subscription';
 import { ChangelogStack } from './changelog-cards';
 import { EnvironmentDropdown } from './environment-dropdown';
@@ -51,39 +50,24 @@ type BottomNavigationProps = {
   daysLeft?: number;
 };
 
+// 🌟 CLEANED UP BOTTOM SECTION: Removes corporate upgrade buttons and logs
 const BottomSection = ({
-  isTrialActive,
-  isFreeTier,
-  isLoadingSubscription,
-  subscription,
-  daysLeft,
-}: BottomNavigationProps) => {
-  if (IS_SELF_HOSTED) {
-    return (
-      <div className="relative mt-auto gap-8 pt-4">
-        <HomeMenuItem />
-      </div>
-    );
-  }
-
+                         isTrialActive,
+                         isFreeTier,
+                         isLoadingSubscription,
+                         subscription,
+                         daysLeft,
+                       }: BottomNavigationProps) => {
   return (
     <div className="relative mt-auto gap-8 pt-4">
-      {!isTrialActive && !isLoadingSubscription && <ChangelogStack />}
-      {isTrialActive && !isLoadingSubscription && daysLeft !== undefined && (
-        <FreeTrialCard subscription={subscription} daysLeft={daysLeft} />
-      )}
-
-      {!isTrialActive && isFreeTier && !isLoadingSubscription && <UsageCard subscription={subscription} />}
       <NavigationGroup>
-        <NavigationLink to={ROUTES.SETTINGS_TEAM}>
-          <RiUserAddLine className="size-4" />
-          <span>Invite teammates</span>
-        </NavigationLink>
+        {/* Removed "Invite teammates" cloud link redirect entirely[cite: 18] */}
         <HomeMenuItem />
       </NavigationGroup>
     </div>
   );
 };
+
 
 export const SideNavigation = () => {
   const { subscription, daysLeft, isLoading: isLoadingSubscription } = useFetchSubscription();
@@ -314,14 +298,12 @@ export const SideNavigation = () => {
                 </Protect>
               </NavigationGroup>
             </Protect>
-            {!IS_SELF_HOSTED || IS_ENTERPRISE ? (
-              <NavigationGroup label="Application">
-                <NavigationLink to={ROUTES.SETTINGS}>
-                  <RiSettings4Line className="size-4" />
-                  <span>Settings</span>
-                </NavigationLink>
-              </NavigationGroup>
-            ) : null}
+            <NavigationGroup label="Application">
+              <NavigationLink to={ROUTES.SETTINGS}>
+                <RiSettings4Line className="size-4" />
+                <span>Settings</span>
+              </NavigationLink>
+            </NavigationGroup>
           </div>
 
           <BottomSection

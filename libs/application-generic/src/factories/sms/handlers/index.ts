@@ -1,4 +1,5 @@
 export * from './africas-talking.handler';
+export * from './touchvas.handler';
 export * from './afro-sms.handler';
 export * from './azure-sms.handler';
 export * from './bandwidth.handler';

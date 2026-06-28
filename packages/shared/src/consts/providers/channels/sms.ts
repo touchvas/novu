@@ -2,6 +2,7 @@ import { ChannelTypeEnum, SmsProviderIdEnum } from '../../../types';
 import { UTM_CAMPAIGN_QUERY_PARAM } from '../../../ui';
 import {
   africasTalkingConfig,
+  touchvasConfig,
   afroSmsConfig,
   azureSmsConfig,
   bandwidthConfig,
@@ -212,6 +213,14 @@ export const smsProviders: IProviderConfig[] = [
     credentials: africasTalkingConfig,
     docReference: `https://docs.novu.co/integrations/providers/sms/africas-talking${UTM_CAMPAIGN_QUERY_PARAM}`,
     logoFileName: { light: 'africas-talking.svg', dark: 'africas-talking.svg' },
+  },
+  {
+    id: SmsProviderIdEnum.Touchvas,
+    displayName: `Touchvas`,
+    channel: ChannelTypeEnum.SMS,
+    credentials: touchvasConfig,
+    docReference: `https://docs.novu.co/integrations/providers/sms/touchvas${UTM_CAMPAIGN_QUERY_PARAM}`,
+    logoFileName: { light: 'touchvas.png', dark: 'touchvas.png' },
   },
   {
     id: SmsProviderIdEnum.Sendchamp,

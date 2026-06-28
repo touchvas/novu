@@ -14,9 +14,14 @@ type NovuBrandingSwitchProps = {
 export function NovuBrandingSwitch({ id, value, onChange, isReadOnly }: NovuBrandingSwitchProps) {
   const { subscription, isLoading } = useFetchSubscription();
 
-  const isFreePlan = subscription?.apiServiceLevel === ApiServiceLevelEnum.FREE;
-  const disabled = isFreePlan || isLoading || isReadOnly;
-  const checked = disabled ? false : value;
+  //const isFreePlan = subscription?.apiServiceLevel === ApiServiceLevelEnum.FREE;
+  //const disabled = isFreePlan || isLoading || isReadOnly;
+  //const checked = disabled ? false : value;
+
+  // 🌟 BYPASS: Force plan state checks to always evaluate as a premium license tier
+  const isFreePlan = false;
+  const disabled = isReadOnly; // Only disable if the page is currently executing an API save operation
+  const checked = value;        // Pass through the underlying database state accurately
 
   return (
     <div className="flex items-center">

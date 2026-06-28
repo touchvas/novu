@@ -6,9 +6,6 @@ import { InvitationAccept as BetterAuthInvitationAccept } from '@/utils/better-a
 import { ROUTES } from '@/utils/routes';
 
 export function InvitationAcceptPage() {
-  if (EE_AUTH_PROVIDER === 'clerk') {
-    return <Navigate to={ROUTES.SIGNUP_ORGANIZATION_LIST} replace />;
-  }
 
   return (
     <div className="flex min-h-screen w-full flex-col md:max-w-[1100px] md:flex-row md:gap-36">

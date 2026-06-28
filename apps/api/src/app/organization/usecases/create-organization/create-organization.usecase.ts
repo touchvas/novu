@@ -27,9 +27,9 @@ export class CreateOrganization {
     if (!user) throw new BadRequestException('User not found');
 
     const isSelfHosted = process.env.IS_SELF_HOSTED === 'true';
-    const isEnterprise = process.env.NOVU_ENTERPRISE === 'true' || process.env.CI_EE_TEST === 'true';
+
     const defaultApiServiceLevel =
-      isSelfHosted && isEnterprise ? ApiServiceLevelEnum.UNLIMITED : ApiServiceLevelEnum.FREE;
+      isSelfHosted  ? ApiServiceLevelEnum.UNLIMITED : ApiServiceLevelEnum.FREE;
 
     const createdOrganization = await this.organizationRepository.create({
       logo: command.logo,
