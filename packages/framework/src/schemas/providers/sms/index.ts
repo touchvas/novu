@@ -6,7 +6,6 @@ import { twilioProviderSchemas } from './twilio.schema';
 
 export const smsProviderSchemas = {
   'africas-talking': genericProviderSchemas,
-  'touchvas': genericProviderSchemas,
   'azure-sms': genericProviderSchemas,
   bandwidth: genericProviderSchemas,
   'brevo-sms': genericProviderSchemas,

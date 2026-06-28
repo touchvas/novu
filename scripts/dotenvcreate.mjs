@@ -24,7 +24,7 @@ const { argv } = yargs(hideBin(process.argv))
     alias: 'e',
     type: 'string',
     description: 'Whether this is an enterprise deployment',
-    default: 'true',
+    default: 'false',
   })
   .option('env', {
     alias: 'v',
@@ -36,7 +36,7 @@ const { argv } = yargs(hideBin(process.argv))
     alias: 'h',
     type: 'string',
     description: 'Whether this is a self-hosted enterprise deployment',
-    default: 'true',
+    default: 'false',
   });
 
 const { secretName, region, env } = argv;

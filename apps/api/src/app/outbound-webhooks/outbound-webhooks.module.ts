@@ -11,13 +11,28 @@ class OutboundWebhooksModuleDefinition {}
 
 export const OutboundWebhooksModule = {
   forRoot(): DynamicModule {
+    const isEnterprise = process.env.NOVU_ENTERPRISE === 'true';
+
+    if (isEnterprise) {
+      return {
+        module: OutboundWebhooksModuleDefinition,
+        imports: [SharedModule],
+        controllers: [OutboundWebhooksController],
+        providers: [GetWebhookPortalTokenUsecase, CreateWebhookPortalUsecase, SvixProviderService, SendWebhookMessage],
+        exports: [SendWebhookMessage],
+      };
+    }
+
     return {
       module: OutboundWebhooksModuleDefinition,
       imports: [SharedModule],
-      controllers: [OutboundWebhooksController],
-      providers: [GetWebhookPortalTokenUsecase, CreateWebhookPortalUsecase, SvixProviderService, SendWebhookMessage],
+      providers: [
+        {
+          provide: SendWebhookMessage,
+          useClass: NoopSendWebhookMessage,
+        },
+      ],
       exports: [SendWebhookMessage],
     };
-
   },
 };

@@ -38,11 +38,13 @@ export class SyncExternalOrganization {
   }
 
   async execute(command: SyncExternalOrganizationCommand): Promise<OrganizationEntity> {
+    const isSelfHosted = process.env.IS_SELF_HOSTED === 'true';
+    const isEnterprise = process.env.NOVU_ENTERPRISE === 'true' || process.env.CI_EE_TEST === 'true';
 
     const organization = await this.organizationRepository.create(
       {
         externalId: command.externalId,
-        apiServiceLevel: 'unlimited',
+        apiServiceLevel: isSelfHosted && isEnterprise ? 'unlimited' : undefined,
       },
       { headers: command.headers }
     );

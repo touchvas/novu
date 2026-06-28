@@ -36,7 +36,7 @@ const FORM_APPEARANCE = {
 
 const ILLUSTRATION_CONFIG = {
   src: '/images/auth/ui-org.svg',
-  alt: 'Touchvas Notification Engine dashboard overview',
+  alt: 'Novu dashboard overview',
   className: 'opacity-70',
 } as const;
 

@@ -994,28 +994,6 @@ export const africasTalkingConfig: IConfigCredential[] = [
   ...smsConfigBase,
 ];
 
-export const touchvasConfig: IConfigCredential[] = [
-  {
-    key: CredentialsKeyEnum.ApiKey,
-    displayName: 'API Key',
-    type: 'string',
-    required: true,
-  },
-  {
-    key: CredentialsKeyEnum.channelId,
-    displayName: 'SMS Channel Name',
-    type: 'string',
-    required: true,
-  },
-  {
-    key: CredentialsKeyEnum.BaseUrl,
-    displayName: 'Service Base URL',
-    type: 'string',
-    required: true,
-  },
-  ...smsConfigBase,
-];
-
 export const novuInAppConfig: IConfigCredential[] = [
   {
     key: CredentialsKeyEnum.Hmac,

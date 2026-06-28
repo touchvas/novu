@@ -28,7 +28,7 @@ export interface InstallationStep {
   subscriberId?: string;
 }
 
-const isDefaultApi = false;
+const isDefaultApi = API_HOSTNAME === 'https://api.novu.co';
 const currentWebSocketHostname = apiHostnameManager.getWebSocketHostname();
 const isDefaultWs = currentWebSocketHostname === 'https://ws.novu.co';
 

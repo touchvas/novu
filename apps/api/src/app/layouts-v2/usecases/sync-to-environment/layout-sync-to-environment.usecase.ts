@@ -91,10 +91,10 @@ export class LayoutSyncToEnvironmentUseCase {
     resourceType: LocalizationResourceEnum,
     command: LayoutSyncToEnvironmentCommand
   ): Promise<void> {
-
+    const isEnterprise = process.env.NOVU_ENTERPRISE === 'true' || process.env.CI_EE_TEST === 'true';
     const isSelfHosted = process.env.IS_SELF_HOSTED === 'true';
 
-    if (isSelfHosted) {
+    if (!isEnterprise || isSelfHosted) {
       return;
     }
 

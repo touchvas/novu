@@ -68,7 +68,6 @@ export const ProviderId = {
   Maqsam: "maqsam",
   Termii: "termii",
   AfricasTalking: "africas-talking",
-  Touchvas: "touchvas",
   NovuSms: "novu-sms",
   Sendchamp: "sendchamp",
   GenericSms: "generic-sms",

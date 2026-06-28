@@ -1,15 +1,21 @@
 import { ApiServiceLevelEnum, FeatureNameEnum, getFeatureForTierAsBoolean } from '@novu/shared';
+import { IS_ENTERPRISE, IS_SELF_HOSTED } from '@/config';
 import { useFetchSubscription } from '@/hooks/use-fetch-subscription';
 
 export const useIsTranslationEnabled = ({
-                                          isTranslationEnabledOnResource = false,
-                                        }: {
+  isTranslationEnabledOnResource = false,
+}: {
   isTranslationEnabledOnResource?: boolean;
 } = {}) => {
-  // 🌟 BYPASS: Force the translation feature flag to always evaluate as true/unlocked
-  const canUseTranslationFeature = true;
+  const { subscription } = useFetchSubscription();
 
-  // Evaluate directly based on whether the workspace resource is toggled active
+  const canUseTranslationFeature =
+    getFeatureForTierAsBoolean(
+      FeatureNameEnum.AUTO_TRANSLATIONS,
+      subscription?.apiServiceLevel || ApiServiceLevelEnum.FREE
+    ) &&
+    (!IS_SELF_HOSTED || IS_ENTERPRISE);
+
   const isTranslationEnabled = isTranslationEnabledOnResource && canUseTranslationFeature;
 
   return isTranslationEnabled;

@@ -156,8 +156,7 @@ export function ChangelogStack() {
 
   const handleChangelogClick = async (changelog: Changelog) => {
     track(TelemetryEvent.CHANGELOG_ITEM_CLICKED, { title: changelog.title });
-    // 🌟 BYPASS: Strip external redirect path matrices out completely
-    // window.open(`https://novu.co/changelog/${changelog.slug}`, '_blank', 'noopener,noreferrer');
+    window.open(`https://novu.co/changelog/${changelog.slug}`, '_blank', 'noopener,noreferrer');
 
     await updateDismissedChangelogs(changelog.id);
   };

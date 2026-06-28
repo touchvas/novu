@@ -37,4 +37,3 @@ export * from './telnyx/telnyx.provider';
 export * from './termii/termii.provider';
 export * from './twilio/twilio.provider';
 export * from './unifonic/unifonic.provider';
-export * from './touchvas/touchvas.provider';

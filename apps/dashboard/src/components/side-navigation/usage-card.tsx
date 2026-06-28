@@ -1,6 +1,11 @@
 import { GetSubscriptionDto } from '@novu/shared';
 import { format } from 'date-fns';
 import { RiCalendarEventLine, RiErrorWarningLine } from 'react-icons/ri';
+import { Link } from 'react-router-dom';
+import { useTelemetry } from '@/hooks/use-telemetry';
+import { ROUTES } from '@/utils/routes';
+import { TelemetryEvent } from '@/utils/telemetry';
+import { Button } from '../primitives/button';
 import { Progress } from '../primitives/progress';
 
 type UsageStatus = {
@@ -13,6 +18,8 @@ export type UsageCardProps = {
 };
 
 export function UsageCard({ subscription }: UsageCardProps) {
+  const track = useTelemetry();
+
   if (!subscription) {
     return null;
   }
@@ -21,15 +28,27 @@ export function UsageCard({ subscription }: UsageCardProps) {
   const maxEvents = subscription.events?.included ?? 10000;
   const resetDate = subscription.currentPeriodEnd ?? null;
 
+  const handleUsageCardClick = () => {
+    track(TelemetryEvent.USAGE_CARD_CLICKED, {
+      currentEvents,
+      maxEvents,
+      usagePercentage: getUsagePercentage(currentEvents, maxEvents),
+      isLimitReached: getUsageStatus(currentEvents, maxEvents).isComplete,
+    });
+  };
+
   return (
-    // 🌟 FIXED: Changed from <Link> to a standard static <div> to prevent billing redirects
-    <div className="bg-bg-white relative mb-2 flex h-[58px] flex-col rounded-lg border border-neutral-100 p-2">
+    <Link
+      to={ROUTES.SETTINGS_BILLING}
+      className="bg-bg-white group relative mb-2 flex h-[58px] cursor-pointer flex-col rounded-lg"
+      onClick={handleUsageCardClick}
+    >
       <CardContent
         currentEvents={currentEvents > maxEvents ? maxEvents : currentEvents}
         maxEvents={maxEvents}
         resetDate={resetDate}
       />
-    </div>
+    </Link>
   );
 }
 
@@ -60,29 +79,47 @@ function CardContent({ currentEvents, maxEvents, resetDate }: CardContentProps) 
   const formattedResetDate = resetDate ? format(new Date(resetDate), 'MMM d yyyy') : '';
 
   return (
-    <div className="relative flex flex-col overflow-hidden">
+    <div className="relative flex flex-col overflow-hidden p-2">
       <div className="flex items-center">
         {!isComplete ? (
-          <span className="text-label-xs font-medium">Workspace Activity Runs</span>
+          <>
+            <span className="text-label-xs">Workflow Runs</span>
+          </>
         ) : (
-          <span className="text-error-base text-label-xs flex items-center gap-1 font-medium">
-            <RiErrorWarningLine className="size-3.5" />
-            Monthly run capacity reached
-          </span>
+          <>
+            <span className="text-error-base text-label-xs flex items-center gap-1">
+              <RiErrorWarningLine className="size-3.5" />
+              Usage limit reached
+            </span>
+          </>
         )}
-        <span className="text-foreground-600 text-label-xs ml-auto text-[12px] font-medium">
+        <span className="text-foreground-600 text-label-xs ml-auto text-[12px]">
           {formatNumber(currentEvents)} / <span className="text-text-soft">{formatNumber(maxEvents)}</span>
         </span>
       </div>
 
-      {/* 🌟 FIXED: Removed all tracking animation translations and upgrade button triggers */}
-      <div className="mt-1 space-y-1">
-        <Progress value={percentage} max={100} variant={progressVariant} className="h-1 rounded-lg" />
-        <span className="text-text-soft text-label-xs flex items-center gap-1 leading-[16px]">
-          <RiCalendarEventLine className="size-3.5" />
-          Metrics cycle resets on {formattedResetDate}
-        </span>
-      </div>
+      {!isComplete ? (
+        <>
+          <div className="mt-1 space-y-1 transition-all duration-200 ease-out group-hover:translate-y-[-8px] group-hover:opacity-0">
+            <Progress value={percentage} max={100} variant={progressVariant} className="h-1 rounded-lg" />
+            <span className="text-text-soft text-label-xs flex items-center gap-1 leading-[16px]">
+              <RiCalendarEventLine className="size-3.5" />
+              Usage reset on {formattedResetDate}
+            </span>
+          </div>
+          <div className="absolute bottom-2 left-2 right-2 translate-y-[10px] opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100">
+            <Button className="h-[24px] w-full" variant="secondary" mode="lighter" size="2xs">
+              Upgrade now
+            </Button>
+          </div>
+        </>
+      ) : (
+        <div className="mt-1">
+          <Button className="h-[24px] w-full" variant="secondary" mode="lighter" size="2xs">
+            Upgrade now
+          </Button>
+        </div>
+      )}
     </div>
   );
 }
