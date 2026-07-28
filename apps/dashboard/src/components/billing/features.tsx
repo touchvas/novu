@@ -17,6 +17,9 @@ const PLAN_ORDER: ApiServiceLevelEnum[] = [
 
 // Get feature display info for a specific plan
 function getFeatureDisplay(featureName: FeatureNameEnum, plan: ApiServiceLevelEnum) {
+
+  plan = ApiServiceLevelEnum.UNLIMITED
+
   const rawFeature = getFeatureForTier(featureName, plan);
   const textValue = getFeatureForTierAsText(featureName, plan);
 
@@ -32,6 +35,9 @@ function getFeatureDisplay(featureName: FeatureNameEnum, plan: ApiServiceLevelEn
 
 // Individual feature row component
 function FeatureItem({ featureName, plan }: { featureName: FeatureNameEnum; plan: ApiServiceLevelEnum }) {
+
+  plan = ApiServiceLevelEnum.UNLIMITED
+
   const { content, disabled } = getFeatureDisplay(featureName, plan);
 
   return (
@@ -50,6 +56,7 @@ function FeatureItem({ featureName, plan }: { featureName: FeatureNameEnum; plan
 
 // Main features component
 export function Features() {
+
   return (
     <div className="flex flex-col">
       {FEATURE_SECTIONS.map((section) => (

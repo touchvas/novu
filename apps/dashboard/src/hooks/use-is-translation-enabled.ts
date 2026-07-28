@@ -12,7 +12,7 @@ export const useIsTranslationEnabled = ({
   const canUseTranslationFeature =
     getFeatureForTierAsBoolean(
       FeatureNameEnum.AUTO_TRANSLATIONS,
-      subscription?.apiServiceLevel || ApiServiceLevelEnum.FREE
+      ApiServiceLevelEnum.UNLIMITED
     ) &&
     (!IS_SELF_HOSTED || IS_ENTERPRISE);
 

@@ -42,6 +42,13 @@ import { RenameOrganization } from './usecases/rename-organization/rename-organi
 import { RenameOrganizationCommand } from './usecases/rename-organization/rename-organization-command';
 import { UpdateBrandingDetailsCommand } from './usecases/update-branding-details/update-branding-details.command';
 import { UpdateBrandingDetails } from './usecases/update-branding-details/update-branding-details.usecase';
+import { GetOrganizationSettings } from './usecases/get-organization-settings/get-organization-settings.usecase';
+import { UpdateOrganizationSettings } from './usecases/update-organization-settings/update-organization-settings.usecase';
+import { GetOrganizationSettingsCommand } from './usecases/get-organization-settings/get-organization-settings.command';
+import { UpdateOrganizationSettingsDto } from './dtos/update-organization-settings.dto';
+import {
+  UpdateOrganizationSettingsCommand
+} from './usecases/update-organization-settings/update-organization-settings.command';
 
 @Controller('/organizations')
 @UseInterceptors(ClassSerializerInterceptor)
@@ -58,7 +65,10 @@ export class OrganizationController {
     private updateBrandingDetailsUsecase: UpdateBrandingDetails,
     private getOrganizationsUsecase: GetOrganizations,
     private getMyOrganizationUsecase: GetMyOrganization,
-    private renameOrganizationUsecase: RenameOrganization
+    private renameOrganizationUsecase: RenameOrganization,
+    // 🌟 Inject the missing orchestration targets here:
+    private getOrganizationSettingsUsecase: GetOrganizationSettings,
+    private updateOrganizationSettingsUsecase: UpdateOrganizationSettings
   ) {}
 
   @Post('/')
@@ -202,6 +212,40 @@ export class OrganizationController {
         name: body.name,
         userId: user._id,
         id: user.organizationId,
+      })
+    );
+  }
+
+  // 🌟 ADD THIS ROUTE TO FIX THE 404 ON GET
+  @Get('/settings')
+  @ExternalApiAccessible()
+  @ApiResponse(OrganizationBrandingResponseDto) // or your imported settings dto
+  @ApiOperation({
+    summary: 'Get organization settings',
+  })
+  async getSettings(@UserSession() user: UserSessionData) {
+    return await this.getOrganizationSettingsUsecase.execute(
+      GetOrganizationSettingsCommand.create({
+        organizationId: user.organizationId,
+      })
+    );
+  }
+
+  // 🌟 ADD THIS ROUTE TO ALLOW UPDATES TO SETTINGS
+  @Patch('/settings')
+  @ApiResponse(UpdateOrganizationSettingsDto)
+  @ExternalApiAccessible()
+  @ApiOperation({
+    summary: 'Update organization settings',
+  })
+  async updateSettings(@UserSession() user: UserSessionData, @Body() body: UpdateOrganizationSettingsDto) {
+    return await this.updateOrganizationSettingsUsecase.execute(
+      UpdateOrganizationSettingsCommand.create({
+        userId: user._id,
+        organizationId: user.organizationId,
+        removeNovuBranding: body.removeNovuBranding,
+        defaultLocale: body.defaultLocale,
+        targetLocales: body.targetLocales,
       })
     );
   }

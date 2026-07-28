@@ -38,7 +38,7 @@ export function OrganizationSettings({ clerkAppearance }: { clerkAppearance: Cle
       {/* Badges and Integrations Section */}
       <Protect permission={PermissionsEnum.ORG_SETTINGS_READ}>
         <div>
-          <h1 className="text-label-sm text-text-strong mb-2">Branding & Integrations</h1>
+          <h1 className="text-label-sm text-text-strong mb-2">Branding</h1>
 
           <div className="flex flex-col gap-7">
             {/* Remove branding setting */}

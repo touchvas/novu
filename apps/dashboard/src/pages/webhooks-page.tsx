@@ -43,7 +43,7 @@ export function WebhooksPage() {
 
   const isTierEligibleForWebhooks = getFeatureForTierAsBoolean(
     FeatureNameEnum.WEBHOOKS,
-    subscription?.apiServiceLevel || ApiServiceLevelEnum.FREE
+    ApiServiceLevelEnum.UNLIMITED
   );
 
   const isLoadingEligibility = isSubscriptionLoading;

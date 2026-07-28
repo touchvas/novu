@@ -19,8 +19,6 @@ export class UpdateOrganizationSettings {
       throw new NotFoundException('Organization not found');
     }
 
-    this.validateTierRestrictions(command, organization);
-
     const updateFields = this.buildUpdateFields(command);
 
     if (Object.keys(updateFields).length === 0) {
@@ -28,13 +26,6 @@ export class UpdateOrganizationSettings {
     }
 
     await this.organizationRepository.updateOne({ _id: organization._id }, { $set: updateFields });
-
-    if (command.removeNovuBranding !== undefined) {
-      this.analyticsService.mixpanelTrack('Remove Branding', command.userId, {
-        _organization: command.organizationId,
-        newStatus: command.removeNovuBranding,
-      });
-    }
 
     return this.buildSettingsResponse({
       ...organization,

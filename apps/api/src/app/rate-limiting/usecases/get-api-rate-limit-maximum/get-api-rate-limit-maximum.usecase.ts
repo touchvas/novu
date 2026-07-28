@@ -70,17 +70,6 @@ export class GetApiRateLimitMaximum implements OnModuleInit {
   }
 
   private async getOrganizationApiServiceLevel(_organizationId: string): Promise<ApiServiceLevelEnum> {
-    const organization = await this.organizationRepository.findById(_organizationId, '_id apiServiceLevel');
-
-    if (!organization) {
-      const message = `Organization id: ${_organizationId} not found`;
-      this.logger.error(message);
-      throw new InternalServerErrorException(message);
-    }
-
-    if (organization.apiServiceLevel) {
-      return organization.apiServiceLevel;
-    }
 
     return ApiServiceLevelEnum.UNLIMITED;
   }

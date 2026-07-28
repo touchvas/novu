@@ -24,7 +24,7 @@ export const NovuBranding = ({ className, resourceOrigin, isStepResolver, ...res
 
   const canRemoveNovuBranding = getFeatureForTierAsBoolean(
     FeatureNameEnum.PLATFORM_REMOVE_NOVU_BRANDING_BOOLEAN,
-    subscription?.apiServiceLevel || ApiServiceLevelEnum.FREE
+    ApiServiceLevelEnum.UNLIMITED
   );
 
   const removeNovuBranding = organizationSettings?.data?.removeNovuBranding;

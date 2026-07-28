@@ -38,7 +38,7 @@ export function PermissionProtectedRoute({
   const isRbacFeatureEnabled =
     getFeatureForTierAsBoolean(
       FeatureNameEnum.ACCOUNT_ROLE_BASED_ACCESS_CONTROL_BOOLEAN,
-      subscription?.apiServiceLevel ?? ApiServiceLevelEnum.FREE
+      ApiServiceLevelEnum.UNLIMITED
     ) && isRbacFlagEnabled;
 
   const parentUrl = isDrawerRoute ? location.pathname.substring(0, location.pathname.lastIndexOf('/')) : '';

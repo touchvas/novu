@@ -16,7 +16,7 @@ function isRbacEnabled(isRbacFlagEnabled: boolean, subscription: GetSubscription
     isRbacFlagEnabled &&
     getFeatureForTierAsBoolean(
       FeatureNameEnum.ACCOUNT_ROLE_BASED_ACCESS_CONTROL_BOOLEAN,
-      subscription?.apiServiceLevel || ApiServiceLevelEnum.FREE
+      ApiServiceLevelEnum.UNLIMITED
     )
   );
 }

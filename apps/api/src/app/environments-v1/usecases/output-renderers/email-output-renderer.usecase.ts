@@ -46,7 +46,6 @@ import { Liquid } from 'liquidjs';
 import { GetOrganizationSettingsCommand } from '../../../organization/usecases/get-organization-settings/get-organization-settings.command';
 import { GetOrganizationSettings } from '../../../organization/usecases/get-organization-settings/get-organization-settings.usecase';
 import { BaseTranslationRendererUsecase } from './base-translation-renderer.usecase';
-import { NOVU_BRANDING_HTML } from './novu-branding-html';
 import { FullPayloadForRender, RenderCommand } from './render-command';
 
 type TranslationContext = {
@@ -903,7 +902,7 @@ export class EmailOutputRendererUsecase extends BaseTranslationRendererUsecase {
 
     if (matches.length === 0) {
       if (html?.trim()) {
-        return html + NOVU_BRANDING_HTML;
+        return html;
       } else {
         return html;
       }
@@ -911,7 +910,7 @@ export class EmailOutputRendererUsecase extends BaseTranslationRendererUsecase {
 
     const lastIndex = matches[matches.length - 1].index!;
 
-    return html.slice(0, lastIndex) + NOVU_BRANDING_HTML + html.slice(lastIndex);
+    return html.slice(0, lastIndex) + html.slice(lastIndex);
   }
 
   private deepEscapePayloadStrings(payload: FullPayloadForRender): FullPayloadForRender {

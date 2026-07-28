@@ -42,7 +42,7 @@ export const Protect = (props: ProtectProps) => {
   const isRbacFeatureEnabled =
     getFeatureForTierAsBoolean(
       FeatureNameEnum.ACCOUNT_ROLE_BASED_ACCESS_CONTROL_BOOLEAN,
-      subscription?.apiServiceLevel ?? ApiServiceLevelEnum.FREE
+      ApiServiceLevelEnum.UNLIMITED
     ) && isRbacFlagEnabled;
 
   if (!isRbacFeatureEnabled) {

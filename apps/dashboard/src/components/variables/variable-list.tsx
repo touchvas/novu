@@ -5,14 +5,12 @@ import { useNavigate } from 'react-router-dom';
 import { FacetedFormFilter } from '@/components/primitives/form/faceted-filter/facated-form-filter';
 import { PermissionButton } from '@/components/primitives/permission-button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/primitives/table';
-import { IS_ENTERPRISE, IS_SELF_HOSTED } from '@/config';
 import { useEnvironment } from '@/context/environment/hooks';
 import { useFetchEnvironmentVariables } from '@/hooks/use-fetch-environment-variables';
 import { useFetchSubscription } from '@/hooks/use-fetch-subscription';
 import { buildRoute, ROUTES } from '@/utils/routes';
 import { SYSTEM_VARIABLE_DEFINITIONS } from './system-variable-definitions';
 import { SystemVariableRow } from './system-variable-row';
-import { VariableListUpgradeCta } from './variable-list-upgrade-cta';
 import { VariableRow, VariableRowSkeleton } from './variable-row';
 
 export const VariableList = () => {
@@ -20,14 +18,7 @@ export const VariableList = () => {
   const [debouncedSearch, setDebouncedSearch] = useState('');
   const { currentEnvironment, environments } = useEnvironment();
   const navigate = useNavigate();
-  const { subscription, isLoading: isLoadingSubscription } = useFetchSubscription();
-
-  const canUseVariablesFeature =
-    getFeatureForTierAsBoolean(
-      FeatureNameEnum.ENVIRONMENT_VARIABLES,
-      subscription?.apiServiceLevel || ApiServiceLevelEnum.FREE
-    ) &&
-    (!IS_SELF_HOSTED || IS_ENTERPRISE);
+  const { isLoading: isLoadingSubscription } = useFetchSubscription();
 
   useEffect(() => {
     const timeout = setTimeout(() => {
@@ -43,7 +34,7 @@ export const VariableList = () => {
 
   const { data: variables, isLoading: isLoadingVariables } = useFetchEnvironmentVariables({
     search: debouncedSearch,
-    enabled: canUseVariablesFeature,
+    enabled: true,
   });
 
   if (isLoadingSubscription) {
@@ -61,10 +52,6 @@ export const VariableList = () => {
         </Table>
       </div>
     );
-  }
-
-  if (!canUseVariablesFeature) {
-    return <VariableListUpgradeCta />;
   }
 
   const handleCreateClick = () => {

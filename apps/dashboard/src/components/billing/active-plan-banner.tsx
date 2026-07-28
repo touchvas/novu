@@ -78,14 +78,13 @@ function formatDateRange(
 }
 
 function getPlanBadgeText(subscription: ReturnType<typeof useFetchSubscription>['subscription']): string {
-  const currentPlan = subscription?.apiServiceLevel || ApiServiceLevelEnum.FREE;
+  const currentPlan = ApiServiceLevelEnum.UNLIMITED;
   const planLabel = getFeatureForTierAsText(FeatureNameEnum.PLATFORM_PLAN_LABEL, currentPlan);
   const isTrialActive = subscription?.trial?.isActive;
 
-  const baseText =
-    currentPlan === ApiServiceLevelEnum.FREE ? `${planLabel.toUpperCase()} FOREVER` : planLabel.toUpperCase();
+  const baseText = planLabel.toUpperCase();
 
-  return isTrialActive ? `${baseText} (TRIAL)` : baseText;
+  return baseText;
 }
 
 function getUsageData(
@@ -94,7 +93,8 @@ function getUsageData(
   workflowsData: ReturnType<typeof useFetchWorkflows>['data'],
   organization: ReturnType<typeof useOrganization>['organization']
 ) {
-  const currentPlan = subscription?.apiServiceLevel || ApiServiceLevelEnum.FREE;
+
+  const currentPlan = ApiServiceLevelEnum.UNLIMITED;
 
   switch (type) {
     case 'events':

@@ -171,7 +171,7 @@ export function DomainsPage() {
 
   const domainsEnabled = getFeatureForTierAsBoolean(
     FeatureNameEnum.DOMAINS_BOOLEAN,
-    subscription?.apiServiceLevel || ApiServiceLevelEnum.FREE
+    ApiServiceLevelEnum.UNLIMITED
   );
   const domains = domainsResponse?.data ?? [];
   const hasActiveCursor = Boolean(afterCursor || beforeCursor);

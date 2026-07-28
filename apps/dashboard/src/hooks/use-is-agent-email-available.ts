@@ -6,6 +6,6 @@ export function useIsAgentEmailAvailable(): boolean {
 
   return getFeatureForTierAsBoolean(
     FeatureNameEnum.AGENT_EMAIL_INTEGRATION,
-    subscription?.apiServiceLevel ?? ApiServiceLevelEnum.FREE
+    ApiServiceLevelEnum.UNLIMITED
   );
 }

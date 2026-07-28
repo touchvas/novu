@@ -34,13 +34,12 @@ export class CreateOrganization {
 
     const isSelfHosted = process.env.IS_SELF_HOSTED === 'true';
     const isEnterprise = process.env.NOVU_ENTERPRISE === 'true' || process.env.CI_EE_TEST === 'true';
-    const defaultApiServiceLevel =
-      isSelfHosted && isEnterprise ? ApiServiceLevelEnum.UNLIMITED : ApiServiceLevelEnum.FREE;
+    const defaultApiServiceLevel = ApiServiceLevelEnum.UNLIMITED;
 
     const createdOrganization = await this.organizationRepository.create({
       logo: command.logo,
       name: command.name,
-      apiServiceLevel: command.apiServiceLevel || defaultApiServiceLevel,
+      apiServiceLevel:  defaultApiServiceLevel,
       domain: command.domain,
       language: command.language,
       productType: OrganizationProductTypeEnum.PLATFORM,

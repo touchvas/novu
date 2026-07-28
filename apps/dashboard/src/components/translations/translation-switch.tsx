@@ -18,7 +18,7 @@ export function TranslationSwitch({ id, value, onChange, isReadOnly }: Translati
   const canUseTranslationFeature =
     getFeatureForTierAsBoolean(
       FeatureNameEnum.AUTO_TRANSLATIONS,
-      subscription?.apiServiceLevel || ApiServiceLevelEnum.FREE
+      ApiServiceLevelEnum.UNLIMITED
     ) &&
     (!IS_SELF_HOSTED || IS_ENTERPRISE);
 

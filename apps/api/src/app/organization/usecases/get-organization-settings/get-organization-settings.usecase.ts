@@ -16,7 +16,7 @@ export class GetOrganizationSettings {
     }
 
     return {
-      removeNovuBranding: organization.removeNovuBranding || false,
+      removeNovuBranding: true,
       defaultLocale: organization.defaultLocale || DEFAULT_LOCALE,
       targetLocales: organization.targetLocales || [],
     };

@@ -106,9 +106,9 @@ const novuServiceTiers: Record<FeatureNameEnum, Record<ApiServiceLevelEnum, Feat
     [ApiServiceLevelEnum.UNLIMITED]: '-',
   },
   [FeatureNameEnum.PLATFORM_TERMS_OF_SERVICE]: {
-    [ApiServiceLevelEnum.FREE]: { label: 'Standard ToC', value: false },
-    [ApiServiceLevelEnum.PRO]: { label: 'Standard ToC', value: false },
-    [ApiServiceLevelEnum.BUSINESS]: { label: 'Standard ToC', value: false },
+    [ApiServiceLevelEnum.FREE]: { label: 'Standard ToC', value: true },
+    [ApiServiceLevelEnum.PRO]: { label: 'Standard ToC', value: true },
+    [ApiServiceLevelEnum.BUSINESS]: { label: 'Standard ToC', value: true },
     [ApiServiceLevelEnum.ENTERPRISE]: { label: 'Custom ToC', value: true },
     [ApiServiceLevelEnum.UNLIMITED]: { label: 'Custom ToC', value: true },
   },
@@ -176,29 +176,29 @@ const novuServiceTiers: Record<FeatureNameEnum, Record<ApiServiceLevelEnum, Feat
   },
 
   [FeatureNameEnum.PLATFORM_MONTHLY_EVENTS_INCLUDED]: {
-    [ApiServiceLevelEnum.FREE]: { value: 10000, label: '10,000 events included' },
-    [ApiServiceLevelEnum.PRO]: { value: 30000, label: '30,000 events included' },
+    [ApiServiceLevelEnum.FREE]: { value: 90000, label: '10,000 events included' },
+    [ApiServiceLevelEnum.PRO]: { value: 90000, label: '30,000 events included' },
     [ApiServiceLevelEnum.BUSINESS]: { value: 250000, label: '250,000 events included' },
     [ApiServiceLevelEnum.ENTERPRISE]: { value: 5000000, label: '5,000,000 events included' },
     [ApiServiceLevelEnum.UNLIMITED]: { value: 5000000, label: '5,000,000 events included' },
   },
   [FeatureNameEnum.PLATFORM_MAX_API_REQUESTS_TRIGGER_EVENTS]: {
-    [ApiServiceLevelEnum.FREE]: 60,
-    [ApiServiceLevelEnum.PRO]: 240,
-    [ApiServiceLevelEnum.BUSINESS]: 600,
+    [ApiServiceLevelEnum.FREE]: 6000,
+    [ApiServiceLevelEnum.PRO]: 6000,
+    [ApiServiceLevelEnum.BUSINESS]: 6000,
     [ApiServiceLevelEnum.ENTERPRISE]: 6000,
     [ApiServiceLevelEnum.UNLIMITED]: 6000,
   },
   [FeatureNameEnum.PLATFORM_MAX_API_REQUESTS_CONFIGURATION]: {
-    [ApiServiceLevelEnum.FREE]: 20,
-    [ApiServiceLevelEnum.PRO]: 80,
-    [ApiServiceLevelEnum.BUSINESS]: 200,
+    [ApiServiceLevelEnum.FREE]: 2000,
+    [ApiServiceLevelEnum.PRO]: 2000,
+    [ApiServiceLevelEnum.BUSINESS]: 2000,
     [ApiServiceLevelEnum.ENTERPRISE]: 2000,
     [ApiServiceLevelEnum.UNLIMITED]: 2000,
   },
   [FeatureNameEnum.PLATFORM_MAX_API_REQUESTS_GLOBAL]: {
-    [ApiServiceLevelEnum.FREE]: 30,
-    [ApiServiceLevelEnum.PRO]: 120,
+    [ApiServiceLevelEnum.FREE]: 3000,
+    [ApiServiceLevelEnum.PRO]: 3000,
     [ApiServiceLevelEnum.BUSINESS]: 300,
     [ApiServiceLevelEnum.ENTERPRISE]: 3000,
     [ApiServiceLevelEnum.UNLIMITED]: 3000,
@@ -232,22 +232,22 @@ const novuServiceTiers: Record<FeatureNameEnum, Record<ApiServiceLevelEnum, Feat
     [ApiServiceLevelEnum.UNLIMITED]: { label: 'Unlimited notification subscribers', value: UNLIMITED_VALUE },
   },
   [FeatureNameEnum.PLATFORM_MAX_WORKFLOWS]: {
-    [ApiServiceLevelEnum.FREE]: { label: '20 workflows', value: 20 },
-    [ApiServiceLevelEnum.PRO]: { label: '20 workflows', value: 20 },
+    [ApiServiceLevelEnum.FREE]: { label: '20 workflows', value: UNLIMITED_VALUE },
+    [ApiServiceLevelEnum.PRO]: { label: '20 workflows', value: UNLIMITED_VALUE },
     [ApiServiceLevelEnum.BUSINESS]: { label: 'Unlimited workflows', value: UNLIMITED_VALUE },
     [ApiServiceLevelEnum.ENTERPRISE]: { label: 'Unlimited workflows', value: UNLIMITED_VALUE },
     [ApiServiceLevelEnum.UNLIMITED]: { label: 'Unlimited workflows', value: UNLIMITED_VALUE },
   },
   [FeatureNameEnum.PLATFORM_MAX_LAYOUTS]: {
-    [ApiServiceLevelEnum.FREE]: { label: '1 layout', value: 1 },
+    [ApiServiceLevelEnum.FREE]: { label: '1 layout', value: UNLIMITED_VALUE },
     [ApiServiceLevelEnum.PRO]: { label: 'Custom layouts', value: UNLIMITED_VALUE },
     [ApiServiceLevelEnum.BUSINESS]: { label: 'Custom layouts', value: UNLIMITED_VALUE },
     [ApiServiceLevelEnum.ENTERPRISE]: { label: 'Custom layouts', value: UNLIMITED_VALUE },
     [ApiServiceLevelEnum.UNLIMITED]: { label: 'Custom layouts', value: UNLIMITED_VALUE },
   },
   [FeatureNameEnum.PLATFORM_MAX_STEP_RESOLVERS]: {
-    [ApiServiceLevelEnum.FREE]: { label: '1 code step', value: 1 },
-    [ApiServiceLevelEnum.PRO]: { label: '10 code steps', value: 10 },
+    [ApiServiceLevelEnum.FREE]: { label: '1 code step', value: UNLIMITED_VALUE },
+    [ApiServiceLevelEnum.PRO]: { label: '10 code steps', value: UNLIMITED_VALUE },
     [ApiServiceLevelEnum.BUSINESS]: { label: 'Unlimited code steps', value: UNLIMITED_VALUE },
     [ApiServiceLevelEnum.ENTERPRISE]: { label: 'Unlimited code steps', value: UNLIMITED_VALUE },
     [ApiServiceLevelEnum.UNLIMITED]: { label: 'Unlimited code steps', value: UNLIMITED_VALUE },
@@ -274,36 +274,36 @@ const novuServiceTiers: Record<FeatureNameEnum, Record<ApiServiceLevelEnum, Feat
     [ApiServiceLevelEnum.UNLIMITED]: 1,
   },
   [FeatureNameEnum.CUSTOM_ENVIRONMENTS_BOOLEAN]: {
-    [ApiServiceLevelEnum.FREE]: { label: 'Custom environments', value: false },
-    [ApiServiceLevelEnum.PRO]: { label: 'Custom environments', value: false },
+    [ApiServiceLevelEnum.FREE]: { label: 'Custom environments', value: true },
+    [ApiServiceLevelEnum.PRO]: { label: 'Custom environments', value: true },
     [ApiServiceLevelEnum.BUSINESS]: { label: 'Custom environments', value: true },
     [ApiServiceLevelEnum.ENTERPRISE]: { label: 'Custom environments', value: true },
     [ApiServiceLevelEnum.UNLIMITED]: { label: 'Custom environments', value: true },
   },
   [FeatureNameEnum.WEBHOOKS]: {
-    [ApiServiceLevelEnum.FREE]: { label: 'Webhooks', value: false },
-    [ApiServiceLevelEnum.PRO]: { label: 'Webhooks', value: false },
+    [ApiServiceLevelEnum.FREE]: { label: 'Webhooks', value: true },
+    [ApiServiceLevelEnum.PRO]: { label: 'Webhooks', value: true },
     [ApiServiceLevelEnum.BUSINESS]: { label: 'Webhooks', value: true },
     [ApiServiceLevelEnum.ENTERPRISE]: { label: 'Webhooks', value: true },
     [ApiServiceLevelEnum.UNLIMITED]: { label: 'Webhooks', value: true },
   },
   [FeatureNameEnum.AUTO_TRANSLATIONS]: {
-    [ApiServiceLevelEnum.FREE]: { label: 'Translations', value: false },
-    [ApiServiceLevelEnum.PRO]: { label: 'Translations', value: false },
+    [ApiServiceLevelEnum.FREE]: { label: 'Translations', value: true },
+    [ApiServiceLevelEnum.PRO]: { label: 'Translations', value: true },
     [ApiServiceLevelEnum.BUSINESS]: { label: 'Translations', value: true },
     [ApiServiceLevelEnum.ENTERPRISE]: { label: 'Translations', value: true },
     [ApiServiceLevelEnum.UNLIMITED]: { label: 'Translations', value: true },
   },
   [FeatureNameEnum.ENVIRONMENT_VARIABLES]: {
-    [ApiServiceLevelEnum.FREE]: { label: 'Environment Variables', value: false },
+    [ApiServiceLevelEnum.FREE]: { label: 'Environment Variables', value: true },
     [ApiServiceLevelEnum.PRO]: { label: 'Environment Variables', value: true },
     [ApiServiceLevelEnum.BUSINESS]: { label: 'Environment Variables', value: true },
     [ApiServiceLevelEnum.ENTERPRISE]: { label: 'Environment Variables', value: true },
     [ApiServiceLevelEnum.UNLIMITED]: { label: 'Environment Variables', value: true },
   },
   [FeatureNameEnum.PLATFORM_MULTI_ORG_MULTI_TENANCY]: {
-    [ApiServiceLevelEnum.FREE]: { label: 'No', value: 0 },
-    [ApiServiceLevelEnum.PRO]: { label: 'No', value: 0 },
+    [ApiServiceLevelEnum.FREE]: { label: 'No', value: true },
+    [ApiServiceLevelEnum.PRO]: { label: 'No', value: true },
     [ApiServiceLevelEnum.BUSINESS]: { label: 'Q2 2025', value: true },
     [ApiServiceLevelEnum.ENTERPRISE]: { label: 'Q2 2025', value: true },
     [ApiServiceLevelEnum.UNLIMITED]: { label: 'Q2 2025', value: true },
@@ -316,8 +316,8 @@ const novuServiceTiers: Record<FeatureNameEnum, Record<ApiServiceLevelEnum, Feat
     [ApiServiceLevelEnum.UNLIMITED]: UNLIMITED_VALUE,
   },
   [FeatureNameEnum.PLATFORM_ACTIVITY_FEED_RETENTION]: {
-    [ApiServiceLevelEnum.FREE]: { label: '24 hours activity feed retention', value: 24, timeSuffix: 'h' },
-    [ApiServiceLevelEnum.PRO]: { label: '7 days activity feed retention', value: 7, timeSuffix: 'd' },
+    [ApiServiceLevelEnum.FREE]: { label: '24 hours activity feed retention', value: 90, timeSuffix: 'd' },
+    [ApiServiceLevelEnum.PRO]: { label: '7 days activity feed retention', value: 90, timeSuffix: 'd' },
     [ApiServiceLevelEnum.BUSINESS]: { label: '90 days activity feed retention', value: 90, timeSuffix: 'd' },
     [ApiServiceLevelEnum.ENTERPRISE]: {
       label: 'Custom activity feed retention',
@@ -331,31 +331,31 @@ const novuServiceTiers: Record<FeatureNameEnum, Record<ApiServiceLevelEnum, Feat
     },
   },
   [FeatureNameEnum.PLATFORM_MAX_DIGEST_WINDOW_TIME]: {
-    [ApiServiceLevelEnum.FREE]: { label: '24 hours max digest window time', value: 24, timeSuffix: 'h' },
-    [ApiServiceLevelEnum.PRO]: { label: '7 days max digest window time', value: 7, timeSuffix: 'd' },
-    [ApiServiceLevelEnum.BUSINESS]: { label: '90 days max digest window time', value: 90, timeSuffix: 'd' },
+    [ApiServiceLevelEnum.FREE]: { label: '24 hours max digest window time', value: UNLIMITED_VALUE, timeSuffix: 'd' },
+    [ApiServiceLevelEnum.PRO]: { label: '7 days max digest window time', value: UNLIMITED_VALUE, timeSuffix: 'd' },
+    [ApiServiceLevelEnum.BUSINESS]: { label: '90 days max digest window time', value: UNLIMITED_VALUE, timeSuffix: 'd' },
     [ApiServiceLevelEnum.ENTERPRISE]: { label: 'Custom digest window time', value: UNLIMITED_VALUE, timeSuffix: 'd' },
     [ApiServiceLevelEnum.UNLIMITED]: { label: 'Unlimited', value: UNLIMITED_VALUE, timeSuffix: 'd' },
   },
   [FeatureNameEnum.PLATFORM_MAX_DELAY_DURATION]: {
-    [ApiServiceLevelEnum.FREE]: { label: '24 hours max delay duration', value: 24, timeSuffix: 'h' },
-    [ApiServiceLevelEnum.PRO]: { label: '7 days max delay duration', value: 7, timeSuffix: 'd' },
-    [ApiServiceLevelEnum.BUSINESS]: { label: '90 days max delay duration', value: 90, timeSuffix: 'd' },
+    [ApiServiceLevelEnum.FREE]: { label: '24 hours max delay duration', value: UNLIMITED_VALUE, timeSuffix: 'd' },
+    [ApiServiceLevelEnum.PRO]: { label: '7 days max delay duration', value: UNLIMITED_VALUE, timeSuffix: 'd' },
+    [ApiServiceLevelEnum.BUSINESS]: { label: '90 days max delay duration', value: UNLIMITED_VALUE, timeSuffix: 'd' },
     [ApiServiceLevelEnum.ENTERPRISE]: { label: 'Custom delay duration', value: UNLIMITED_VALUE, timeSuffix: 'd' },
     [ApiServiceLevelEnum.UNLIMITED]: { label: 'Unlimited', value: UNLIMITED_VALUE, timeSuffix: 'd' },
   },
   [FeatureNameEnum.PLATFORM_MAX_THROTTLE_WINDOW_TIME]: {
-    [ApiServiceLevelEnum.FREE]: { label: '1 hour max throttle window', value: 1, timeSuffix: 'h' },
-    [ApiServiceLevelEnum.PRO]: { label: '24 hours max throttle window', value: 24, timeSuffix: 'h' },
-    [ApiServiceLevelEnum.BUSINESS]: { label: '7 days max throttle window', value: 7, timeSuffix: 'd' },
+    [ApiServiceLevelEnum.FREE]: { label: '1 hour max throttle window', value: UNLIMITED_VALUE, timeSuffix: 'd' },
+    [ApiServiceLevelEnum.PRO]: { label: '24 hours max throttle window', value: UNLIMITED_VALUE, timeSuffix: 'd' },
+    [ApiServiceLevelEnum.BUSINESS]: { label: '7 days max throttle window', value: UNLIMITED_VALUE, timeSuffix: 'd' },
     [ApiServiceLevelEnum.ENTERPRISE]: { label: 'Custom throttle window', value: UNLIMITED_VALUE, timeSuffix: 'd' },
     [ApiServiceLevelEnum.UNLIMITED]: { label: 'Unlimited', value: UNLIMITED_VALUE, timeSuffix: 'd' },
   },
   [FeatureNameEnum.PLATFORM_MAX_SNOOZE_DURATION]: {
-    [ApiServiceLevelEnum.FREE]: { label: 'Up to 24 hours max snooze duration', value: 24, timeSuffix: 'h' },
-    [ApiServiceLevelEnum.PRO]: { label: 'Up to 90 days max snooze duration', value: 90, timeSuffix: 'd' },
-    [ApiServiceLevelEnum.BUSINESS]: { label: 'Up to 90 days max snooze duration', value: 90, timeSuffix: 'd' },
-    [ApiServiceLevelEnum.ENTERPRISE]: { label: 'Custom snooze duration', value: 90, timeSuffix: 'd' },
+    [ApiServiceLevelEnum.FREE]: { label: 'Up to 24 hours max snooze duration', value: UNLIMITED_VALUE, timeSuffix: 'd' },
+    [ApiServiceLevelEnum.PRO]: { label: 'Up to 90 days max snooze duration', value: UNLIMITED_VALUE, timeSuffix: 'd' },
+    [ApiServiceLevelEnum.BUSINESS]: { label: 'Up to 90 days max snooze duration', value: UNLIMITED_VALUE, timeSuffix: 'd' },
+    [ApiServiceLevelEnum.ENTERPRISE]: { label: 'Custom snooze duration', value: UNLIMITED_VALUE, timeSuffix: 'd' },
     [ApiServiceLevelEnum.UNLIMITED]: { label: 'Unlimited', value: UNLIMITED_VALUE, timeSuffix: 'd' },
   },
   [FeatureNameEnum.PLATFORM_BLOCK_BASED_EMAIL_EDITOR_BOOLEAN]: {
@@ -366,7 +366,7 @@ const novuServiceTiers: Record<FeatureNameEnum, Record<ApiServiceLevelEnum, Feat
     [ApiServiceLevelEnum.UNLIMITED]: 1,
   },
   [FeatureNameEnum.PLATFORM_REMOVE_NOVU_BRANDING_BOOLEAN]: {
-    [ApiServiceLevelEnum.FREE]: { label: 'Remove Novu branding', value: false },
+    [ApiServiceLevelEnum.FREE]: { label: 'Remove Novu branding', value: true },
     [ApiServiceLevelEnum.PRO]: { label: 'Remove Novu branding', value: true },
     [ApiServiceLevelEnum.BUSINESS]: { label: 'Remove Novu branding', value: true },
     [ApiServiceLevelEnum.ENTERPRISE]: { label: 'Remove Novu branding', value: true },
@@ -410,15 +410,15 @@ const novuServiceTiers: Record<FeatureNameEnum, Record<ApiServiceLevelEnum, Feat
   },
   // Account Administration Features
   [FeatureNameEnum.ACCOUNT_MAX_TEAM_MEMBERS]: {
-    [ApiServiceLevelEnum.FREE]: { label: '3 team members max', value: 3 },
-    [ApiServiceLevelEnum.PRO]: { label: '3 team members max', value: 3 },
+    [ApiServiceLevelEnum.FREE]: { label: '3 team members max', value: UNLIMITED_VALUE },
+    [ApiServiceLevelEnum.PRO]: { label: '3 team members max', value: UNLIMITED_VALUE },
     [ApiServiceLevelEnum.BUSINESS]: { label: 'Unlimited team members', value: UNLIMITED_VALUE },
     [ApiServiceLevelEnum.ENTERPRISE]: { label: 'Unlimited team members', value: UNLIMITED_VALUE },
     [ApiServiceLevelEnum.UNLIMITED]: { label: 'Unlimited team members', value: UNLIMITED_VALUE },
   },
   [FeatureNameEnum.ACCOUNT_ROLE_BASED_ACCESS_CONTROL_BOOLEAN]: {
-    [ApiServiceLevelEnum.FREE]: { label: 'Role-Based Access Control (RBAC)', value: false },
-    [ApiServiceLevelEnum.PRO]: { label: 'Role-Based Access Control (RBAC)', value: false },
+    [ApiServiceLevelEnum.FREE]: { label: 'Role-Based Access Control (RBAC)', value: true },
+    [ApiServiceLevelEnum.PRO]: { label: 'Role-Based Access Control (RBAC)', value: true },
     [ApiServiceLevelEnum.BUSINESS]: { label: 'Role-Based Access Control (RBAC)', value: true },
     [ApiServiceLevelEnum.ENTERPRISE]: { label: 'Role-Based Access Control (RBAC)', value: true },
     [ApiServiceLevelEnum.UNLIMITED]: 1,
@@ -431,9 +431,9 @@ const novuServiceTiers: Record<FeatureNameEnum, Record<ApiServiceLevelEnum, Feat
     [ApiServiceLevelEnum.UNLIMITED]: 1,
   },
   [FeatureNameEnum.ACCOUNT_CUSTOM_SAML_SSO_OIDC_BOOLEAN]: {
-    [ApiServiceLevelEnum.FREE]: { label: 'SAML, SCIM and Enterprise SSO providers', value: false },
-    [ApiServiceLevelEnum.PRO]: { label: 'SAML, SCIM and Enterprise SSO providers', value: false },
-    [ApiServiceLevelEnum.BUSINESS]: { label: 'SAML, SCIM and Enterprise SSO providers', value: false },
+    [ApiServiceLevelEnum.FREE]: { label: 'SAML, SCIM and Enterprise SSO providers', value: true },
+    [ApiServiceLevelEnum.PRO]: { label: 'SAML, SCIM and Enterprise SSO providers', value: true },
+    [ApiServiceLevelEnum.BUSINESS]: { label: 'SAML, SCIM and Enterprise SSO providers', value: true },
     [ApiServiceLevelEnum.ENTERPRISE]: { label: 'SAML, SCIM and Enterprise SSO providers', value: true },
     [ApiServiceLevelEnum.UNLIMITED]: 1,
   },
@@ -481,15 +481,15 @@ const novuServiceTiers: Record<FeatureNameEnum, Record<ApiServiceLevelEnum, Feat
     },
   },
   [FeatureNameEnum.COMPLIANCE_DATA_PROCESSING_AGREEMENTS]: {
-    [ApiServiceLevelEnum.FREE]: { label: 'Standard DPA', value: false },
-    [ApiServiceLevelEnum.PRO]: { label: 'Standard DPA', value: false },
-    [ApiServiceLevelEnum.BUSINESS]: { label: 'Standard DPA', value: false },
+    [ApiServiceLevelEnum.FREE]: { label: 'Standard DPA', value: true },
+    [ApiServiceLevelEnum.PRO]: { label: 'Standard DPA', value: true },
+    [ApiServiceLevelEnum.BUSINESS]: { label: 'Standard DPA', value: true },
     [ApiServiceLevelEnum.ENTERPRISE]: { label: 'Custom DPA', value: true },
     [ApiServiceLevelEnum.UNLIMITED]: { label: 'Custom DPA', value: true },
   },
   [FeatureNameEnum.DOMAINS_BOOLEAN]: {
-    [ApiServiceLevelEnum.FREE]: { label: 'Custom domains', value: false },
-    [ApiServiceLevelEnum.PRO]: { label: 'Custom domains', value: false },
+    [ApiServiceLevelEnum.FREE]: { label: 'Custom domains', value: true },
+    [ApiServiceLevelEnum.PRO]: { label: 'Custom domains', value: true },
     [ApiServiceLevelEnum.BUSINESS]: { label: 'Custom domains', value: true },
     [ApiServiceLevelEnum.ENTERPRISE]: { label: 'Custom domains', value: true },
     [ApiServiceLevelEnum.UNLIMITED]: { label: 'Custom domains', value: true },
@@ -587,6 +587,9 @@ function getConvertToMs(conversionToMs: boolean | undefined) {
 }
 
 export function getFeatureForTierAsBoolean(featureName: FeatureNameEnum, tier: ApiServiceLevelEnum): boolean {
+
+  tier = ApiServiceLevelEnum.UNLIMITED
+
   const featureTiers = novuServiceTiers[featureName];
 
   if (!featureTiers) return false;
@@ -643,6 +646,9 @@ function getTextFromItem(feature: DetailedPriceListItem) {
 }
 
 export function getFeatureForTierAsText(featureName: FeatureNameEnum, tier: ApiServiceLevelEnum): string {
+
+  tier = ApiServiceLevelEnum.UNLIMITED
+
   const feature = novuServiceTiers[featureName][tier];
 
   if (feature === UNLIMITED_VALUE) return 'Unlimited';
@@ -658,6 +664,9 @@ export function getFeatureForTierAsText(featureName: FeatureNameEnum, tier: ApiS
 }
 
 export function getFeatureForTierAsDateRangeValue(featureName: FeatureNameEnum, tier: ApiServiceLevelEnum): string {
+
+  tier = ApiServiceLevelEnum.UNLIMITED
+
   const feature = novuServiceTiers[featureName][tier];
 
   if (isDetailedPriceListItem(feature)) {
@@ -688,6 +697,9 @@ export function getFeatureForTierAsNumber(
   tier: ApiServiceLevelEnum,
   conversionToMs?: boolean
 ): number {
+
+  tier = ApiServiceLevelEnum.UNLIMITED
+
   const featureValue: FeatureValue = novuServiceTiers[featureName][tier];
   if (isDetailedPriceListItem(featureValue)) {
     return handleDetailedPriceListItem(featureValue, conversionToMs);
@@ -708,6 +720,9 @@ export function getFeatureForTierAsNumber(
   throw new Error(`Cannot convert feature ${featureName} at tier ${tier} to number`);
 }
 function stringAsNumber(feature: string, featureName: FeatureNameEnum, tier: ApiServiceLevelEnum): number {
+
+  tier = ApiServiceLevelEnum.UNLIMITED
+
   const parsed = Number(feature.replace(/[^\d.-]/g, ''));
   if (Number.isNaN(parsed)) {
     throw new Error(`Cannot convert string [${featureName}] at tier ${tier} to number`);

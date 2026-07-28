@@ -28,7 +28,7 @@ export const Footer = (props: { name?: string }) => {
   }
 
   return (
-    <Show when={!hideBranding() || isDevelopmentMode()}>
+    <Show when={ isDevelopmentMode()}>
       <div
         class={cn(
           `nt-relative nt-flex nt-shrink-0 nt-flex-col nt-justify-center nt-items-center nt-gap-1 nt-mt-auto nt-py-3 nt-text-foreground-alpha-400`,
@@ -68,20 +68,7 @@ export const Footer = (props: { name?: string }) => {
               )}
             </span>
           </Show>
-          <Show when={isDevelopmentMode() && !hideBranding()}>
-            <span class="nt-z-10 nt-text-xs">•</span>
-          </Show>
-          <Show when={!hideBranding()}>
-            <a
-              href={`https://go.novu.co/powered?ref=${getCurrentDomain()}`}
-              target="_blank"
-              class="nt-z-10 nt-flex nt-items-center nt-gap-1 nt-justify-center"
-            >
-              <span class="nt-text-xs">{props.name ? `${props.name} by` : 'Inbox by'}</span>
-              <Novu class="nt-size-2.5" />
-              <span class="nt-text-xs">Novu</span>
-            </a>
-          </Show>
+
         </div>
         <Show when={isKeyless()}>
           <div class="nt-z-10 nt-flex nt-items-center nt-gap-1 nt-text-xs nt-text-secondary-foreground">

@@ -47,19 +47,6 @@ export class ProductFeatureInterceptor implements NestInterceptor {
       return next.handle();
     }
 
-    const { organizationId } = user;
-
-    const organization = await this.organizationRepository.findById(organizationId);
-
-    const enabled = productFeatureEnabledForServiceLevel[requestedFeature].includes(
-      organization?.apiServiceLevel || ApiServiceLevelEnum.FREE
-    );
-
-    if (!enabled) {
-      // TODO: Reuse PaymentRequiredException from EE billing module.
-      throw new HttpException('Payment Required', 402);
-    }
-
     if (requestedFeature === ProductFeatureKeyEnum.AGENT_EMAIL_INTEGRATION && !isAgentSharedInboxEnabled()) {
       throw new ForbiddenException('Agent Novu Email is not available in this deployment.');
     }

@@ -145,6 +145,9 @@ const PLAN_FEATURES_CONFIG: Record<ApiServiceLevelEnum, { included: FeatureConfi
 };
 
 function getFeatureDisplayText(feature: FeatureConfig, plan: ApiServiceLevelEnum): string {
+
+  plan = ApiServiceLevelEnum.UNLIMITED
+
   if (Object.values(FeatureNameEnum).includes(feature as FeatureNameEnum)) {
     return getFeatureForTierAsText(feature as FeatureNameEnum, plan);
   }
@@ -155,6 +158,9 @@ function getFeatureDisplayText(feature: FeatureConfig, plan: ApiServiceLevelEnum
 
 // Get features for a specific plan (for active plan banner)
 export function getPlanFeatures(plan: ApiServiceLevelEnum): { included: PlanFeature[]; excluded: PlanFeature[] } {
+
+  plan = ApiServiceLevelEnum.UNLIMITED
+
   const config = PLAN_FEATURES_CONFIG[plan];
 
   const included: PlanFeature[] = config.included.map((feature: FeatureConfig) => ({
@@ -179,6 +185,9 @@ export function getPlanFeatures(plan: ApiServiceLevelEnum): { included: PlanFeat
 
 // Get just the included features for plan highlights (for plan cards)
 export function getPlanHighlightFeatures(plan: ApiServiceLevelEnum): string[] {
+
+  plan = ApiServiceLevelEnum.UNLIMITED
+
   const config = PLAN_FEATURES_CONFIG[plan];
 
   return config.included.map((feature: FeatureConfig) => getFeatureDisplayText(feature, plan));

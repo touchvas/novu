@@ -101,7 +101,7 @@ const getClerkComponentAppearance = (isRbacEnabled: boolean): ClerkAppearanceThe
 });
 
 function checkRbacEnabled(subscription: GetSubscriptionDto | undefined, featureFlag: boolean) {
-  const apiServiceLevel = subscription?.apiServiceLevel || ApiServiceLevelEnum.FREE;
+  const apiServiceLevel = ApiServiceLevelEnum.UNLIMITED;
   const rbacFeatureEnabled = getFeatureForTierAsBoolean(
     FeatureNameEnum.ACCOUNT_ROLE_BASED_ACCESS_CONTROL_BOOLEAN,
     apiServiceLevel
